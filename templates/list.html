@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}Daftar Tools - Enigma{% endblock %}
+{% block content %}
+  <div class="content-container">
+    <div class="tools-container">
+      <h3>Daftar Tools</h3>
+      <ul class="list-group list-group-flush">
+        {% for file in files %}
+          <li class="list-group-item tool-item d-flex justify-content-between align-items-center">
+            <span class="tool-name">{{ file }}</span>
+            <a href="{{ url_for('download_file', filename=file) }}" class="btn btn-success">Download</a>
+          </li>
+        {% else %}
+          <li class="list-group-item text-center">Folder kosong</li>
+        {% endfor %}
+      </ul>
+      <a href="{{ url_for('logout') }}" class="btn btn-danger logout-btn">Logout</a>
+    </div>
+  </div>
+{% endblock %}
